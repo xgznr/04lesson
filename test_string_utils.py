@@ -23,6 +23,16 @@ def test_contains_positive(input_str, symbol, expected):
     assert string_utils.contains(input_str, symbol) == expected
 
 
+@pytest.mark.parametrize("input_str, expected", [
+    (" Мир", "Мир"),  # убирает пробел перед словом
+    (" 123", "123"),
+    (" ", ""),
+    ("", "")
+])
+def test_trim_positive(input_str, expected):
+    assert string_utils.trim(input_str) == expected
+
+
 @pytest.mark.parametrize("input_str, symbol, expected", [
     ("school", "h", "scool"),
     ("Moloko", "o", "Mlk")
@@ -39,6 +49,16 @@ def test_delete_positive(input_str, symbol, expected):
 ])
 def test_contains_negative(input_str, symbol, expected):
     assert string_utils.contains(input_str, symbol) == expected
+
+
+@pytest.mark.parametrize("input_data", [
+    (None),
+    (123),
+    ([])
+])
+def test_trim_negative_types(input_data):
+    with pytest.raises(AttributeError):
+        string_utils.trim(input_data)
 
 
 @pytest.mark.parametrize("input_str, symbol, expected", [
