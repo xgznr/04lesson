@@ -9,6 +9,7 @@ string_utils = StringUtils()
 @pytest.mark.parametrize("input_str, expected", [
     ("мир", "Мир"),  # делает первую букву заглавной
     ("123", "123"),  # числа как строка
+    ("миру мир", "Миру мир"),
     ("1 сентября 2026", "1 сентября 2026")  # строка с пробелами
 ])
 def test_capitalize_positive(input_str, expected):
@@ -42,6 +43,19 @@ def test_delete_positive(input_str, symbol, expected):
 
 
 @pytest.mark.negative  # негативные проверки
+@pytest.mark.parametrize("invalid_input", [
+    (None),  # передача None
+    (123),  # передача числа
+    (" мир"),  # пробел перед словом - буква не станет заглавной
+])
+def test_capitalize_negative(invalid_input):
+    if invalid_input is None or not isinstance(invalid_input, str):
+        with pytest. raises(AttributeError):
+            string_utils.capitalize(invalid_input)
+    else:
+        assert string_utils.capitalize(invalid_input) == invalid_input
+
+
 @pytest.mark.parametrize("input_str, symbol, expected", [
     ("", "", True),  # пустая строка
     (" ", " ", True),  # строка с пробелом
